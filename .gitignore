@@ -57,6 +57,9 @@ figures/
 *.toc
 *-blx.bib
 
+# Fuente LaTeX del plan de análisis: solo se versiona el PDF
+docs/plan_de_analisis.tex
+
 # ---------------------------------------------------------------------------------------------------------
 # Python, Jupyter y estado local
 # ---------------------------------------------------------------------------------------------------------
