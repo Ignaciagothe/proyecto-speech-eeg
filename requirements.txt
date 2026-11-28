@@ -1,0 +1,12 @@
+# Paquetes que usa el código, con las versiones con que se corrió (Python 3.14).
+# El entorno completo, con todas las dependencias, está en requirements.lock.txt.
+numpy==2.5.5
+scipy==1.18.1
+pandas==3.1.1
+matplotlib==3.11.2
+mne==1.13.2
+soundfile==0.14.0
+
+# para ejecutar los cuadernos
+ipykernel==7.4.0
+nbconvert==7.17.2

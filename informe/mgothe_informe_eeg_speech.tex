@@ -1,0 +1,546 @@
+% =====================================================================================================
+% mgothe_informe_eeg_speech.tex  --  informe final del proyecto, IIC3800 (27 de noviembre de 2026)
+% Versión con tres hipótesis (categórica, temporal y espacial) y el análisis preliminar de bandas.
+% Compilar: latexmk -pdf mgothe_informe_eeg_speech.tex      (usa bibtex)
+% =====================================================================================================
+\documentclass[11pt,a4paper]{article}
+\usepackage[T1]{fontenc}
+\usepackage[utf8]{inputenc}
+\usepackage{newtxtext,newtxmath}
+\usepackage[scaled=0.9]{helvet}
+\usepackage[spanish,es-tabla,es-noshorthands,es-noindentfirst]{babel}
+\usepackage[a4paper,top=2.4cm,bottom=2.5cm,left=2.5cm,right=2.5cm]{geometry}
+\usepackage{amsmath,graphicx,booktabs,microtype,xcolor,csquotes,enumitem}
+\usepackage{titlesec}
+\usepackage{caption}
+\usepackage{float}
+\captionsetup{font=small,labelfont={bf,sf},labelsep=period,justification=justified,singlelinecheck=false,skip=6pt}
+\usepackage[backend=bibtex,style=nature,url=false,isbn=false,eprint=false]{biblatex}
+\addbibresource{referencias.bib}
+\renewcommand*{\bibfont}{\small}
+\setlength{\bibitemsep}{0.15em}
+\makeatletter
+\AtBeginDocument{\ifcsundef{blx@lastcites@0}{\ifcsundef{blx@prelim@lastcites@0}{}%
+  {\csletcs{blx@lastcites@0}{blx@prelim@lastcites@0}}}{}}
+\makeatother
+\usepackage[colorlinks,allcolors=blue!45!black]{hyperref}
+\hypersetup{pdftitle={Sincronía cerebral entre oyentes ante habla normal e invertida en el idioma nativo y en idiomas desconocidos},
+  pdfauthor={María Ignacia Gothe},pdfsubject={Informe final del proyecto, IIC3800}}
+\graphicspath{{figuras/}}
+
+\titleformat{\section}{\sffamily\bfseries\large}{\thesection.}{0.5em}{}
+\titlespacing*{\section}{0pt}{1.2em}{0.4em}
+\titleformat{\subsection}{\sffamily\bfseries\normalsize}{\thesubsection.}{0.5em}{}
+\titlespacing*{\subsection}{0pt}{0.9em}{0.25em}
+\setlength{\parindent}{1.2em}
+\setlength{\parskip}{0pt}
+\setlist{itemsep=0.15em,topsep=0.3em,leftmargin=1.6em}
+\tolerance=1500 \emergencystretch=2em
+\addto\captionsspanish{\renewcommand{\figurename}{Figura}}
+\newcommand{\letra}[1]{{\sffamily\bfseries\normalsize #1}}
+
+\begin{document}
+
+{\raggedright\sffamily\bfseries\fontsize{17}{21}\selectfont
+Sincronía cerebral entre oyentes ante habla normal e invertida en el idioma nativo y en idiomas desconocidos\par}
+\vspace{9pt}
+{\raggedright\sffamily\normalsize María Ignacia Gothe\par}
+\vspace{2pt}
+{\raggedright\sffamily\footnotesize\color{black!70}Informe final del proyecto\ \textperiodcentered\ IIC3800\
+\textperiodcentered\ Pontificia Universidad Católica de Chile\\
+Profesores: Marcela Peña y Mircea Petrache\ \textperiodcentered\ 27 de noviembre de 2026\par}
+\vspace{10pt}
+
+{\small\noindent\textbf{Resumen.} Para saber qué parte de la respuesta del cerebro al habla depende de entenderla se suele comparar una
+frase con la misma frase reproducida al revés, pero invertir una grabación también cambia su sonido. Analizamos
+el EEG de $19$ adultos nativos de italiano que escucharon frases en italiano, español y japonés, normales e
+invertidas, y medimos cuánto se parecen las respuestas de distintos oyentes a una misma frase (sincronía entre
+oyentes, ISC). Un análisis preliminar con potencia por banda y un clasificador ya apuntaba a una diferencia en
+italiano y no en japonés. Con los audios pusimos a prueba tres hipótesis. \emph{Qué:} la frase normal sincronizó
+a los oyentes casi el doble que la invertida solo en italiano ($0{,}087$ frente a $0{,}046$; $p = 0{,}003$), y
+un modelo acústico no lo explica. \emph{Cuándo:} la ventaja aparece con la frase, no antes, y es máxima entre
+$0{,}5$ y $1{,}5$~s. \emph{Dónde:} no aparece en la combinación de electrodos que refleja la respuesta auditiva,
+sino en otras dos, y en el potencial evocado forma un grupo de electrodos posteriores. El español solo se
+separa del japonés al inicio de la frase. Los resultados indican que escuchar una frase en el
+idioma propio añade a la respuesta del cerebro una parte común a los oyentes y distinta de la respuesta al
+sonido.\par}
+\vspace{8pt}\hrule\vspace{10pt}
+
+% =====================================================================================================
+\section{Introducción}
+
+Para saber qué hace el cerebro cuando entiende el habla no basta con medir su respuesta a una frase: hay que
+compararla con algo que suene igual pero no se entienda. El recurso más usado es la misma grabación reproducida
+al revés\supercite{gross2013speech,diliberto2015low}. Conserva la voz, la duración y el volumen, y deja de ser
+inteligible. Si el cerebro responde más a la frase normal, la diferencia se atribuye al lenguaje.
+
+Ese razonamiento tiene un punto débil. Invertir una grabación también cambia el sonido: en el habla la energía
+sube rápido y cae despacio, y al invertirla ocurre lo contrario (Figura~\ref{fig:inversion}). La corteza auditiva responde sobre todo a
+esas subidas rápidas\supercite{oganian2019speech}, así que una diferencia entre frase normal e invertida podría
+deberse al sonido y no a la comprensión. De hecho, trabajos recientes muestran que la medida más usada en este
+campo, el seguimiento de la envolvente del habla, depende más de la acústica que de entender lo que se
+oye\supercite{kosem2023neural,karunathilake2023neural,gillis2023heard}.
+
+\begin{figure}[b]
+\centering
+\includegraphics[width=0.58\textwidth]{fig1_envolvente.pdf}
+\caption{\textbf{Qué hace la inversión con el sonido.} Envolvente de una frase en japonés, normal (línea
+continua) e invertida (línea discontinua). El contenido es el mismo, pero al invertir, las subidas rápidas de
+energía pasan a ser bajadas rápidas.}
+\label{fig:inversion}
+\end{figure}
+
+Los datos de este proyecto permiten separar las dos explicaciones, porque los participantes, nativos de
+italiano, escucharon frases normales e invertidas en tres idiomas: italiano (lo entienden), español (cercano,
+pero no lo aprendieron) y japonés (lejano y desconocido). Las dos explicaciones predicen resultados distintos.
+Si la ventaja de la frase normal se debe a la comprensión, debe aparecer solo en italiano. Si se debe al
+sonido, debe aparecer en los tres idiomas, también en japonés, donde nadie entiende ninguna de las dos
+versiones.
+
+Este informe continúa el análisis presentado en el avance del proyecto. En ese momento no teníamos los audios
+de las frases, así que trabajamos solo con el EEG: calculamos la potencia en cuatro bandas de frecuencia y
+entrenamos un clasificador para distinguir la frase normal de la invertida. Ese análisis ya mostró el patrón
+esperado, pero tenía dos límites. Sin el audio no podíamos comprobar cuánto de la diferencia venía del sonido,
+y la potencia por banda no está ligada a lo que dice cada frase en cada instante. Con los audios disponibles
+damos el paso siguiente con una medida que sí lo está: la sincronía entre oyentes, o correlación entre sujetos
+(ISC)\supercite{dmochowski2012correlated,nastase2019measuring}, que mide cuánto se parece el EEG de una persona
+al de las demás mientras escuchan el mismo estímulo. No obliga a decidir de antemano qué rasgo del sonido
+sigue el cerebro, y se sabe que aumenta cuando el estímulo tiene sentido para quien lo escucha y le presta
+atención\supercite{ki2016attention}.
+
+Planteamos tres hipótesis, una sobre qué distingue el cerebro, otra sobre cuándo y otra sobre dónde:
+\begin{description}[leftmargin=1.6em,labelindent=0pt,font=\normalfont\itshape]
+\item[Categórica (qué).] La frase normal sincroniza a los oyentes más que la invertida en italiano y no en japonés,
+y esa diferencia no se explica por la acústica. El español es el caso intermedio.
+\item[Temporal (cuándo).] La diferencia no existe antes de la frase, aparece con ella y se mantiene más allá de la
+respuesta al inicio del sonido (los primeros 0,5~s), que depende sobre todo de la acústica.
+\item[Espacial (dónde).] No teníamos una predicción fuerte de lugar. Esperábamos que, si el efecto es real, la
+diferencia entre frase normal e invertida se concentre en un grupo de electrodos vecinos en italiano y no
+aparezca en japonés.
+\end{description}
+El aporte del proyecto es separar, en un mismo conjunto de datos, lo que el idioma nativo añade a la
+respuesta del cerebro de lo que la inversión cambia por sí sola, y describir cuándo y dónde aparece esa
+diferencia.
+
+% =====================================================================================================
+\section{Datos y métodos}
+
+\subsection{Participantes, estímulos y tarea}
+
+Usamos los registros de EEG entregados para el proyecto del curso: $19$ adultos
+nativos de italiano, 129 electrodos, 500~Hz. Cada participante escuchó 216 estímulos: 108 frases de unos tres
+segundos (36 por idioma, de tres hablantes nativas cada uno), cada una en versión normal e invertida. En cada
+ensayo aparecía una cruz de fijación, medio segundo después sonaba la frase y, a los 4~s, un fragmento de
+0,3~s; el participante indicaba con un botón si el fragmento pertenecía a la frase
+(Figura~\ref{fig:ensayo}). El EEG guardado cubre de $-1{,}5$ a $3{,}5$~s respecto del inicio de la frase. Tras
+la limpieza de artefactos con que venían los datos quedan $3\,836$ ensayos, unos 33 por condición y persona.
+Un participante no tiene ensayos de italiano normal, de modo que las comparaciones del italiano hechas por
+participante usan 18 personas.
+
+\begin{figure}[b]
+\centering
+\includegraphics[width=0.80\textwidth,trim=0 0 0 40pt,clip]{fig2_estructura_del_ensayo.pdf}
+\caption{\textbf{Estructura de un ensayo.} La cruz de fijación aparece 0,512~s antes de la frase. Las frases
+duran entre 2,0 y 3,4~s. El fragmento de prueba y la respuesta quedan fuera del tramo de EEG analizado.}
+\label{fig:ensayo}
+\end{figure}
+
+\subsection{Análisis preliminar: potencia por banda y clasificador}
+
+En el avance calculamos la potencia en las bandas delta (1--3~Hz), theta (4--7~Hz), alfa (8--12~Hz) y beta
+(13--30~Hz), en tramos de 0,5~s y en nueve regiones de la cabeza. Con esos rasgos entrenamos un discriminante
+lineal para distinguir la frase normal de la invertida dentro de cada idioma. El clasificador se entrenó con
+todos los participantes menos uno y se evaluó en el que quedó fuera, y su rendimiento se resume con el área
+bajo la curva (AUC; $0{,}5$ es azar). El orden de los ensayos no se sorteó para cada participante: quince
+recibieron la misma lista y cuatro la recibieron con las dos mitades intercambiadas, de modo que una diferencia
+entre condiciones podría venir del lugar que cada una ocupa en la sesión. Por eso el valor $p$ se obtuvo
+desplazando la lista de ensayos de cada persona, y el mismo análisis se repitió en el medio segundo previo a la
+frase, donde debe dar azar.
+
+\subsection{Sincronía entre oyentes (ISC)}
+
+Filtramos la señal entre 1 y 8~Hz, la banda en que se concentra la energía de la envolvente del habla, y la remuestreamos a 50~Hz. Como todos escucharon los mismos estímulos, para
+cada ensayo correlacionamos la señal de un participante con el promedio de los demás que escucharon esa misma
+frase. Antes combinamos los electrodos con análisis de componentes
+correlacionados\supercite{parra2019correlated}, un método que aprende de los datos las tres combinaciones de
+electrodos que más se repiten entre personas (Figura~\ref{fig:componentes}). Para no sobreajustar, esas
+combinaciones se aprenden siempre con frases distintas de las que se evalúan (validación cruzada). En el
+análisis principal la ISC se calcula desde 0,5~s después del inicio hasta el final de la frase, para excluir
+la respuesta al inicio del sonido\supercite{crosse2021linear}.
+
+\subsection{Control de la acústica}
+
+Para saber cuánto de la sincronía se debe al sonido ajustamos un modelo de regresión regularizada que predice
+el EEG a partir del audio\supercite{crosse2021linear}: la energía del sonido en ocho bandas de frecuencia, sus
+subidas y sus bajadas. Las bajadas están a propósito, porque invertir una frase convierte subidas en bajadas.
+La \emph{ISC residual} es la ISC que queda después de restar a cada participante lo que ese modelo predice, es
+decir, lo que la acústica no explica.
+
+Al revisar la ventana de análisis notamos un problema: al descartar los primeros 0,5~s, en la frase invertida
+lo que se descarta es el \emph{final} de la grabación original. Por eso repetimos el análisis principal con una
+ventana simétrica, que descarta 0,5~s en cada extremo y deja el mismo tramo de audio en las dos direcciones.
+Como medida de comparación reconstruimos además la envolvente del habla a partir del EEG con un decodificador
+lineal, que es la medida más usada en este campo.
+
+\subsection{Curso temporal y distribución espacial}
+
+Para la hipótesis temporal calculamos la ISC en ventanas deslizantes de 1~s, desplazadas cada 0,1~s, desde
+antes de la frase hasta su final. La diferencia normal $-$ invertida se evaluó con una prueba de permutación
+por clusters\supercite{maris2007nonparametric}, que corrige por el número de ventanas.
+
+Para la hipótesis espacial hicimos dos análisis. El primero usa la propia ISC: calculamos la diferencia
+normal $-$ invertida por separado en cada una de las tres combinaciones de electrodos y comparamos el mapa de
+cada una con el de la respuesta al inicio del sonido. El segundo usa los potenciales evocados: promediamos los
+ensayos de cada participante y condición (con un filtro pasa-altos de 0,5~Hz), calculamos en cada electrodo la
+diferencia normal $-$ invertida en cinco ventanas de tiempo y marcamos los electrodos en que es consistente
+entre participantes ($p < 0{,}01$). Como son 129 electrodos por mapa, usamos permutaciones para estimar cuántos
+se marcan por azar y para comprobar que los electrodos marcados forman un grupo de vecinos (prueba por
+clusters).
+
+\subsection{Estadística}
+
+Comparamos las condiciones con un modelo lineal mixto sobre los ensayos, con participantes y frases como
+efectos aleatorios\supercite{barr2013random}, y lo comprobamos con una prueba de permutación por
+participante. Informamos estimaciones con su intervalo de confianza (IC) del 95\,\%. Cada idioma tiene sus
+propias hablantes, así que no comparamos idiomas directamente: comparamos la diferencia normal $-$ invertida
+dentro de cada idioma, donde la voz es la misma.
+
+% =====================================================================================================
+\section{Resultados}
+
+\subsection{Revisión de los datos y decisiones de análisis}
+
+Antes de comparar condiciones revisamos los registros, y de ahí salieron las decisiones del análisis. Lo
+primero fue la tarea. Los tiempos de reacción indican que los participantes atendían a las frases
+(Figura~\ref{fig:previas}): los fragmentos tomados del final de la frase
+se reconocen más rápido (unos 500~ms) que los del inicio, como cabe esperar si lo último que se oyó se
+recuerda mejor, y en casi todas las posiciones se responde más rápido tras una frase normal que tras una
+invertida.
+
+Esa ventaja de la frase normal depende del idioma. Cuando el fragmento pertenecía a la frase, los
+participantes respondieron más rápido tras la versión normal en los tres idiomas: 155~ms en italiano
+($p < 0{,}001$), 102~ms en español ($p = 0{,}032$) y 76~ms en japonés ($p = 0{,}035$), y la ventaja fue mayor
+en italiano que en japonés (80~ms, $p = 0{,}015$). Es decir, un fragmento de habla normal
+se reconoce más rápido que uno de habla invertida aunque el idioma sea desconocido, y la diferencia es mayor
+en el idioma propio.
+
+El promedio clásico de los ensayos, en cambio, dice poco sobre la frase. Muestra una respuesta nítida al
+inicio del sonido, con su pico mayor cerca de 220~ms y muy parecida en las seis condiciones
+(Figura~\ref{fig:erp}a), pero solo esos primeros 0,4~s son consistentes entre participantes
+(Figura~\ref{fig:erp}b). Después, cada frase tiene sonidos distintos en cada instante y al promediar frases
+diferentes la respuesta se cancela. De aquí salen dos decisiones: dejar el inicio fuera del análisis principal,
+porque la frase normal y la invertida no empiezan igual, y usar medidas que no dependan de ese promedio, que
+son la potencia por banda, en el análisis preliminar, y la comparación de la misma frase entre personas, en el
+principal.
+
+Otras dos observaciones fijaron el preprocesamiento. Los archivos traen una deriva lenta de la señal, que
+aleja el promedio de cero a medida que avanza el ensayo (Figura~\ref{fig:erp}b, línea punteada gris); por eso
+filtramos la señal y no interpretamos amplitudes absolutas. Además, tres participantes tienen una señal
+bastante mayor que el resto. Los conservamos, y comprobamos después que sin ellos el resultado va en la misma
+dirección.
+
+\begin{figure}[t]
+\centering
+\includegraphics[width=0.56\textwidth,trim=0 0 0 39pt,clip]{fig3_rt_por_posicion.pdf}
+\caption{\textbf{Tiempo de reacción según la parte de la frase de la que venía el fragmento de prueba.}
+Promedio de las medianas de los participantes $\pm$ error estándar, para los fragmentos que pertenecían a la
+frase. Líneas punteadas, fragmentos que no pertenecían.}
+\label{fig:previas}
+\end{figure}
+
+\begin{figure}[t]
+\centering
+\begin{minipage}[t]{0.49\textwidth}\letra{a}\par\vspace{1pt}
+\includegraphics[width=\linewidth]{fig4a_potencial_evocado.png}\end{minipage}\hfill
+\begin{minipage}[t]{0.49\textwidth}\letra{b}\par\vspace{1pt}
+\includegraphics[width=\linewidth]{fig4b_consistencia_del_potencial.png}\end{minipage}
+\caption{\textbf{Lo que el promedio de los ensayos muestra y lo que no.} \textbf{a}, Potencial evocado al
+inicio de la frase en los electrodos frontocentrales, por condición (promedio de los participantes). Franjas
+grises: ventanas de los mapas de la Figura~\ref{fig:mapas}. \textbf{b}, Consistencia entre participantes del
+potencial evocado en cada instante (valor $t$), con tres formas de tratar la deriva lenta de la señal. Fuera de
+la franja gris el promedio se distingue de cero.}
+\label{fig:erp}
+\end{figure}
+
+\subsection{Punto de partida: bandas de frecuencia y clasificador}
+
+Con la potencia de las cuatro bandas, el clasificador distinguió la frase normal de la invertida en español
+(AUC $0{,}56$; $p = 0{,}009$) y en italiano ($0{,}55$; $p = 0{,}023$), y no en japonés ($0{,}46$; un valor bajo $0{,}5$ indica que lo
+aprendido con unos participantes no se repite en los demás). Los valores son modestos, lo habitual cuando el
+clasificador se prueba en una persona que no vio, pero el patrón es informativo: si el clasificador leyera
+solo el sonido, el japonés también se habría distinguido. Sin embargo, el control falló en
+un caso: antes de que sonara la frase, el italiano ya daba $0{,}55$ ($p = 0{,}009$), lo que indica que parte
+de ese valor venía del orden fijo de los ensayos y no de la frase.
+
+Al separar las bandas el resultado quedó más limpio (Figura~\ref{fig:clasificador}). En delta, el clasificador
+distingue la dirección en italiano ($0{,}58$) y en español ($0{,}57$; ambos $p = 0{,}005$), no en japonés
+($0{,}49$), y antes de la frase las tres lenguas dan azar ($0{,}47$ a $0{,}52$). El efecto previo del italiano
+estaba en theta. Alfa y beta no aportan. Por tramos, en español la información de delta está en el primer
+medio segundo de la frase ($0{,}57$) y en italiano es máxima entre $0{,}5$ y $1$~s ($0{,}57$); por regiones, con
+las cuatro bandas, el italiano se distingue mejor en la parte posterior de la cabeza ($0{,}59$ a $0{,}60$).
+
+Este análisis dejó dos preguntas abiertas, que son las que aborda el resto del informe: si la diferencia se
+debe al sonido o a lo que el oyente entiende, y por qué el español se comporta como el italiano si los
+participantes no lo hablan.
+
+\begin{figure}[t]
+\centering
+\includegraphics[width=0.88\textwidth]{fig5_clasificador.pdf}
+\caption{\textbf{Análisis preliminar: el clasificador distingue la frase normal de la invertida en delta, en
+italiano y español.} AUC de un discriminante lineal entrenado con la potencia de una sola banda, evaluado en
+el participante que quedó fuera. Círculos, durante la frase; cuadrados grises, en el medio segundo anterior
+(control). Línea punteada, azar. Asterisco, $p < 0{,}05$ corregido por comparaciones múltiples.}
+\label{fig:clasificador}
+\end{figure}
+
+\subsection{Hipótesis categórica: la frase normal sincroniza más que la invertida solo en italiano}
+
+Juntando todas las condiciones, la ISC media es $0{,}052$ y es positiva en los $19$ participantes
+($t(18) = 16{,}0$). Es pequeña en valor absoluto, como es habitual en EEG de
+ensayos individuales, pero muy consistente.
+
+En italiano, la ISC es $0{,}087$ para la frase normal y $0{,}046$ para la invertida, unas $1{,}9$
+veces más (diferencia $0{,}040$, IC~95\,\% $[0{,}016;\ 0{,}065]$, $p = 0{,}003$;
+Figura~\ref{fig:idiomas}a). En los dos idiomas que los participantes no entienden no hay diferencia: en español
+es $0{,}007$ ($p = 0{,}551$) y en japonés $-0{,}004$ ($p = 0{,}762$). La ventaja de la frase normal es mayor
+en italiano que en japonés ($0{,}044$, $p = 0{,}014$). Es el patrón que predice la
+explicación por comprensión: si invertir el sonido bastara para reducir la sincronía, la reducción aparecería
+también en japonés.
+
+\begin{figure}[t]
+\centering
+\includegraphics[width=0.9\textwidth]{fig6_isc_por_idioma.pdf}
+\caption{\textbf{La frase normal sincroniza más que la invertida solo en el idioma nativo.} \textbf{a}, ISC
+para las frases normales (N, círculos llenos) e invertidas (I, círculos vacíos) en cada idioma. \textbf{b},
+Diferencia normal $-$ invertida en la ISC residual, es decir, después de descontar lo que predice el modelo
+acústico. Líneas grises, participantes; puntos, media; barras, IC del 95\,\%.}
+\label{fig:idiomas}
+\end{figure}
+
+\begin{table}[t]
+\caption{\textbf{Sincronía entre oyentes por idioma y versión de la frase.} Estimaciones del modelo mixto
+($z$ de Fisher), antes y después de descontar el modelo acústico. La diferencia es normal $-$ invertida; la
+última fila de cada bloque compara esa diferencia entre italiano y japonés.}
+\label{tab:idiomas}
+\centering\small
+\begin{tabular}{@{}llrrrrr@{}}
+\toprule
+Medida & Idioma de la frase & Normal & Invertida & Diferencia & IC 95\,\% & $p$ \\
+\midrule
+ISC & Italiano (nativo) & $0{,}087$ & $0{,}046$ & $0{,}040$ & $[0{,}016;\ 0{,}065]$ & $0{,}003$ \\
+ & Español (cercano) & $0{,}054$ & $0{,}047$ & $0{,}007$ & $[-0{,}017;\ 0{,}032]$ & $0{,}551$ \\
+ & Japonés (lejano) & $0{,}036$ & $0{,}040$ & $-0{,}004$ & $[-0{,}028;\ 0{,}021]$ & $0{,}762$ \\
+ & Italiano $-$ japonés & & & $0{,}044$ & $[0{,}010;\ 0{,}078]$ & $0{,}014$ \\
+\midrule
+ISC residual & Italiano (nativo) & $0{,}074$ & $0{,}037$ & $0{,}037$ & $[0{,}012;\ 0{,}062]$ & $0{,}006$ \\
+(sin acústica) & Español (cercano) & $0{,}045$ & $0{,}044$ & $0{,}002$ & $[-0{,}023;\ 0{,}027]$ & $0{,}897$ \\
+ & Japonés (lejano) & $0{,}029$ & $0{,}032$ & $-0{,}003$ & $[-0{,}028;\ 0{,}022]$ & $0{,}820$ \\
+ & Italiano $-$ japonés & & & $0{,}040$ & $[0{,}006;\ 0{,}074]$ & $0{,}025$ \\
+\bottomrule
+\end{tabular}
+\end{table}
+
+Las frases italianas tienen sus propias voces, y cabría pensar que invertirlas cambia el sonido más que en los
+otros idiomas. Dos comprobaciones van en contra de esa explicación. La primera es el modelo acústico: al descontar lo que predice,
+la ventaja del italiano casi no cambia, pasa de $0{,}040$ a $0{,}037$ ($p = 0{,}006$;
+Figura~\ref{fig:idiomas}b y Tabla~\ref{tab:idiomas}), y sigue siendo mayor que la del japonés ($0{,}040$,
+$p = 0{,}025$). La segunda es la ventana: como las frases empiezan con más energía de la que terminan, al
+descartar solo el inicio la versión invertida queda con un $13$\,\% más de envolvente dentro de la ventana. Con
+la ventana simétrica esa diferencia desaparece y el resultado es el mismo (ventaja del italiano $0{,}040$,
+$p = 0{,}009$; diferencia con el japonés $0{,}041$, $p = 0{,}035$). El resultado tampoco depende de una
+decisión puntual del análisis: en las diez variantes que probamos, por ejemplo sin los tres participantes de
+mayor amplitud o con indicadores de atención como covariables, la estimación
+es positiva, y en siete es significativa. La hipótesis categórica se cumple.
+
+La medida clásica, la reconstrucción de la envolvente, no muestra este patrón. No distingue el idioma: la
+diferencia normal $-$ invertida no cambia entre italiano y japonés ($p = 0{,}148$ en delta y $p = 0{,}584$ en
+theta). Y en theta la envolvente se reconstruye mejor para el habla \emph{invertida} que para la normal en los
+idiomas desconocidos ($0{,}075$ frente a $0{,}045$; $p = 0{,}024$). La envolvente responde a cómo cambió el
+sonido al invertirlo; la sincronía entre oyentes, a si la frase está en el idioma del oyente.
+
+\subsection{Hipótesis temporal: la diferencia aparece con la frase y persiste después del inicio}
+
+La Figura~\ref{fig:tiempo} muestra la ISC a lo largo del ensayo. Antes de la frase prácticamente no hay sincronía ni
+diferencia entre versiones (italiano, ventana de $-1{,}5$ a $-0{,}5$~s: $-0{,}002$, $p = 0{,}88$). La
+sincronía es máxima en las ventanas que contienen el inicio de la frase (cerca de $0{,}14$ juntando las
+condiciones), porque la respuesta al comienzo del sonido es la parte más parecida entre personas, y luego baja
+de forma gradual hasta unos $0{,}04$ al final. Esto confirma que el inicio debe analizarse aparte: es donde
+hay más sincronía y, como se ve a continuación, donde más pesa la acústica.
+
+En italiano, la ventaja de la frase normal aparece con la frase y se mantiene cuando la ventana ya no incluye
+el inicio: entre $0{,}5$ y $1{,}5$~s vale $0{,}067$ ($p < 0{,}001$), frente a $0{,}007$ en
+español ($p = 0{,}53$) y $-0{,}012$ en japonés ($p = 0{,}20$). La prueba por clusters la sitúa en las ventanas
+centradas entre $0$ y $1{,}3$~s ($p = 0{,}002$). En la segunda mitad de la frase la diferencia se atenúa:
+sigue siendo positiva, pero ya no se distingue de cero (de $1{,}5$ a $2{,}5$~s: $0{,}028$, $p = 0{,}11$).
+Lo que baja es el nivel general de sincronía, no la proporción: la frase normal sincroniza cerca del doble que
+la invertida durante todo el recorrido ($0{,}118$ frente a $0{,}051$ en la ventana de $0{,}5$ a $1{,}5$~s;
+$0{,}058$ frente a $0{,}030$ en la de $1{,}5$ a $2{,}5$~s). La hipótesis temporal se cumple entonces en lo
+esencial, con un matiz que no habíamos previsto: el efecto es más claro en la primera mitad de la frase.
+
+El español se comporta de otra manera. Hay diferencia entre versiones, pero solo en las ventanas que
+contienen el comienzo de la frase ($p = 0{,}001$), y desaparece en cuanto la ventana lo deja atrás. Coincide
+con el análisis preliminar, donde el clasificador distinguía el español sobre todo en el primer medio segundo:
+lo que veía corresponde al inicio de la frase y no a su desarrollo. Hay dos lecturas posibles y estos datos no
+las separan. Una es acústica: la versión normal y la invertida empiezan de forma distinta, y la inversión
+cambia la forma de los bordes del sonido más en las frases en español que en las japonesas o las italianas. La otra es que un oyente italiano reconoce desde el primer instante
+sonidos y ritmo parecidos a los de su idioma. En cualquiera de las dos, el italiano es el idioma en que la
+inversión menos cambia los bordes del sonido y más cambia la sincronía, lo que refuerza que su ventaja no es
+acústica.
+
+\begin{figure}[t]
+\centering
+\includegraphics[width=0.97\textwidth]{fig7_isc_en_el_tiempo.pdf}
+\caption{\textbf{Curso temporal de la sincronía entre oyentes.} ISC en ventanas de 1~s, según el centro de la
+ventana. \textbf{Izquierda}, italiano normal e invertido. \textbf{Derecha}, diferencia normal $-$ invertida en
+cada idioma. Franja gris: ventanas que contienen el inicio de la frase (línea punteada). Bandas de color, error
+estándar entre participantes. Barras horizontales: ventanas en que la diferencia es significativa (prueba de
+permutación por clusters, $p < 0{,}05$); en japonés no hay ninguna.}
+\label{fig:tiempo}
+\end{figure}
+
+\subsection{Hipótesis espacial: la ventaja no aparece en la respuesta auditiva}
+
+No teníamos una predicción de lugar, así que esta sección describe un hallazgo. La ISC se calcula sobre tres
+combinaciones de electrodos, y la ventaja del italiano no se reparte por igual entre ellas
+(Figura~\ref{fig:componentes}). La primera combinación es la más compartida entre personas (ISC media
+$0{,}078$) y su mapa, frontocentral, es casi idéntico al de la respuesta al inicio del sonido ($r = 0{,}92$):
+corresponde a la respuesta auditiva. En ella la frase normal y la invertida sincronizan lo mismo en los tres idiomas
+(italiano: $0{,}002$, $p = 0{,}90$). La ventaja del italiano está en las otras dos: $0{,}069$ en la segunda
+y $0{,}082$ en la tercera (ambas $p < 0{,}001$), en ambas mayor
+que en los idiomas desconocidos ($p = 0{,}010$ y $p = 0{,}011$), donde no hay diferencia. La segunda tiene un
+gradiente de adelante hacia atrás y la tercera opone la zona anterior derecha a la posterior; esta última
+apenas se parece al mapa auditivo ($r = 0{,}25$).
+
+Dicho de otro modo, la parte de la señal que mejor refleja la respuesta al sonido es la que más se comparte
+entre oyentes, pero no distingue la frase normal de la invertida. El idioma nativo añade sincronía en otra parte de la señal, con otra
+distribución sobre la cabeza. Es un argumento espacial contra una explicación acústica: si la frase normal
+sincronizara más solo porque suena distinto, la ventaja debería verse sobre todo en la combinación auditiva.
+
+Los potenciales evocados dan una imagen coherente. La Figura~\ref{fig:mapas} muestra en qué electrodos difiere
+la respuesta a la frase normal de la respuesta a la invertida. Por azar se espera en promedio un electrodo marcado por mapa, y rara vez
+más de seis (percentil 95 de la permutación). En japonés ningún mapa supera ese nivel (como máximo un
+electrodo). En italiano, entre 1 y 2~s hay 18 electrodos marcados ($p = 0{,}004$): 14 forman
+un grupo posterior, donde la frase normal produce un potencial más negativo que la invertida, y 4 un grupo
+frontal izquierdo de signo contrario. Los 14 posteriores son vecinos entre sí y forman un solo grupo, que la
+prueba por clusters confirma ($p = 0{,}026$ al corregir por las cinco ventanas); el grupo frontal es más
+pequeño y por sí solo no alcanza la significación. Esta distribución, de adelante hacia atrás, es la misma que
+tiene la segunda combinación de electrodos. Antes de la
+frase no hay ningún electrodo marcado en ningún idioma.
+
+En español solo destaca la ventana de 180 a 260~ms (9 electrodos, $p = 0{,}029$ sin corregir por ventanas), es
+decir, otra vez la respuesta al inicio del sonido, y entre 1 y 2~s no hay ninguno. El patrón coincide con los
+otros análisis: el italiano difiere durante la frase y en un grupo definido de electrodos, el español solo al
+inicio y el japonés en ningún momento. También coincide con el análisis preliminar, en el que el italiano se
+distinguía mejor en las regiones posteriores.
+
+\begin{figure}[t]
+\centering
+\includegraphics[width=0.95\textwidth]{fig8_componentes.pdf}
+\caption{\textbf{La ventaja del italiano no aparece en la combinación auditiva.} \textbf{Arriba}, mapas de las
+tres combinaciones de electrodos usadas para la ISC y, como referencia, de la respuesta al inicio del sonido
+(promedio de las seis condiciones). Cabeza vista desde arriba, nariz hacia arriba; el signo de cada mapa es
+arbitrario. \textbf{Abajo}, diferencia normal $-$ invertida de la ISC en cada combinación, por idioma (punto,
+media; barra, IC del 95\,\% entre participantes), y parecido de cada mapa con el de la respuesta auditiva.}
+\label{fig:componentes}
+\end{figure}
+
+\begin{figure}[t]
+\centering
+\includegraphics[width=0.93\textwidth]{fig9_mapas_normal_menos_invertida.png}
+\caption{\textbf{Distribución espacial de la diferencia entre frase normal e invertida.} Potencial evocado,
+normal $-$ invertida, en cinco ventanas de tiempo (columnas) y tres idiomas (filas). Cabeza vista desde
+arriba, nariz hacia arriba. Puntos grandes: electrodos con diferencia consistente entre participantes
+($p < 0{,}01$ sin corregir; por azar se
+espera uno por mapa). La frase normal y la invertida comienzan de forma distinta, así que las tres primeras
+columnas reflejan sobre todo la acústica del inicio.}
+\label{fig:mapas}
+\end{figure}
+
+% =====================================================================================================
+\section{Discusión}
+
+Los tres análisis apuntan en la misma dirección. La hipótesis categórica se cumple: escuchar una frase en el
+idioma propio sincroniza a los oyentes casi el doble que escuchar la misma frase invertida, y eso no ocurre en
+los idiomas desconocidos. La temporal se cumple en lo esencial: la diferencia aparece con la frase, no antes,
+y sigue presente cuando la respuesta al inicio del sonido ya pasó, aunque se ve con más claridad en la primera
+mitad. Para la espacial no teníamos predicción, y el resultado es quizás el más interesante: la ventaja no
+aparece en la respuesta auditiva. El diseño con tres idiomas es lo que permite interpretar todo esto: el japonés
+funciona como control de lo que la inversión le hace al sonido, y en él no cambia nada en ningún análisis.
+
+Una lectura que reúne los tres resultados es que la respuesta del cerebro a una frase tiene al menos dos partes. Una sigue al
+sonido: es la más compartida entre oyentes, domina el inicio de la frase, tiene un mapa frontocentral y es
+igual para el habla normal y la invertida, se conozca o no el idioma. La otra aparece solo en el idioma del oyente:
+es más pequeña, se extiende por la frase, tiene otra distribución sobre la cabeza y es la que distingue al
+italiano. La reconstrucción de la envolvente mide sobre todo la primera, y por eso no distingue el idioma.
+La interpretación más directa es que la segunda parte refleja la comprensión de la frase, aunque lo que el
+diseño manipula es el idioma y no la comprensión.
+
+El español resultó ser el caso más informativo. En el análisis preliminar se comportaba como el italiano, lo
+que no encajaba con que los participantes no lo hablen. El análisis temporal y los mapas muestran por qué: en
+español la diferencia entre versiones está en el inicio de la frase y no durante ella, sea porque ahí la
+versión normal y la invertida suenan más distinto o porque el oyente reconoce de entrada sonidos parecidos a
+los de su idioma. Una medida global como la potencia por banda no separa
+esas dos cosas; la ISC calculada después del inicio, sí. Que un idioma se parezca al propio no
+basta para producir el efecto.
+
+Los tiempos de reacción agregan un matiz. La frase normal facilita reconocer el fragmento en los tres idiomas,
+también en japonés, de modo que el habla normal se reconoce con más facilidad que la invertida aunque el idioma sea desconocido. Esa
+facilidad general no se refleja en la sincronía, que en español y japonés es igual para las dos versiones. La
+ISC no mide entonces cuán natural o fácil de recordar es el sonido, sino algo más específico del
+idioma propio. Conducta y EEG coinciden, eso sí, en que el italiano es el idioma donde la versión normal tiene
+más ventaja.
+
+También hay que notar que la ISC y los potenciales evocados no miden lo mismo. La ISC es máxima
+entre $0{,}5$ y $1{,}5$~s y el mapa de potenciales evocados es más claro entre 1 y 2~s. No es una
+contradicción: la ISC recoge las fluctuaciones rápidas ligadas a cada frase concreta, y el potencial evocado
+promedia frases distintas, así que solo conserva un desplazamiento lento y sostenido que es común a todas.
+Que las dos apunten al italiano, con mapas parecidos, hace el resultado más creíble que cualquiera de ellas
+por separado.
+
+Estos resultados encajan con la literatura reciente, que sitúa lo propio del habla entendida en el
+procesamiento de palabras y significados y no en la envolvente\supercite{karunathilake2023neural,gillis2023heard},
+y con que la sincronía entre personas disminuya cuando un relato pierde su
+sentido\supercite{ki2016attention}. El resultado de la envolvente tiene además una consecuencia práctica: si
+se sigue \emph{mejor} en el habla invertida, comparar habla normal con invertida usando esa medida puede
+esconder un efecto del lenguaje en vez de mostrarlo, lo que es coherente con trabajos que encuentran más
+seguimiento acústico cuando el oyente no puede apoyarse en el idioma\supercite{reetzke2021neural,tezcan2023tradeoff}.
+Y el hallazgo sobre la ventana de análisis es una advertencia sencilla para cualquier estudio con habla
+invertida: descartar solo el inicio del estímulo deja tramos de audio distintos en cada dirección.
+
+\subsection{Limitaciones}
+
+\begin{itemize}
+\item La muestra es pequeña ($19$ participantes y unos 100~s de habla por condición) e hicimos varias
+comparaciones: con una corrección estricta, la diferencia de ISC entre italiano y japonés queda justo en el
+límite de la significación. Por lo mismo, no podemos decir si la ventaja del italiano disminuye de verdad en
+la segunda mitad de la frase o si solo hay menos datos, porque las frases más cortas ya terminaron.
+\item La comprensión no se midió: la suponemos a partir del idioma nativo, y de la tarea solo tenemos los
+tiempos de reacción, no los aciertos. Tampoco podemos separar comprensión de atención, porque el idioma propio
+puede captar más atención y la atención aumenta la sincronía\supercite{ki2016attention}.
+\item Cada idioma tiene sus propias hablantes. Comparar cada frase con su versión invertida controla la voz,
+pero la prueba decisiva sería repetir el experimento con hablantes nativos de español, en quienes la ventaja
+debería aparecer en español y no en italiano.
+\item Las combinaciones de electrodos se aprenden de los datos y no corresponden a regiones del cerebro: con
+EEG de superficie se puede decir que la distribución es distinta de la auditiva, no qué área la genera.
+\end{itemize}
+
+\subsection{Conclusión}
+
+La sincronía entre oyentes distingue el habla en el idioma propio del habla en idiomas desconocidos, lo hace donde la envolvente no lo
+consigue y en una parte de la señal distinta de la respuesta auditiva. El promedio clásico de los ensayos solo
+permitió ver el inicio de la frase; lo que ocurre dentro de ella se pudo medir con herramientas que aprenden de
+los datos y se evalúan en datos que no vieron: combinaciones de electrodos compartidas entre oyentes, una
+regresión regularizada del sonido al EEG y un clasificador probado en un participante nuevo. El clasificador, que
+podía usar cualquier banda, encontró la información en los ritmos lentos. El análisis preliminar indicó dónde mirar, y la ISC, el modelo
+acústico y el análisis en el tiempo permitieron separar, en frases de tres segundos, lo que la respuesta del
+cerebro debe al sonido de lo que debe al idioma.
+
+\printbibliography[title={Referencias}]
+
+\section*{Anexo: uso de inteligencia artificial}
+
+\noindent Se usó un asistente de inteligencia artificial (Claude, de Anthropic) como apoyo en la programación
+de los análisis, las figuras y la redacción. La autora revisó los resultados y el texto y es responsable de su
+contenido.
+
+\end{document}

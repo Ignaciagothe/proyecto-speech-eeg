@@ -1,0 +1,80 @@
+RESUMEN (AUC normal contra invertida, un participante fuera; p frente a la nula del orden, 215 desplazamientos)
+
+Versión planificada
+  frase, cuatro bandas
+    japonés   0.462 (5/19 sobre 0,5; p nula = 0.991)
+    español   0.561 (16/19 sobre 0,5; p nula = 0.023)
+    italiano  0.548 (14/18 sobre 0,5; p nula = 0.023)
+  ventana de control
+    japonés   0.490 (6/19 sobre 0,5; p nula = 0.634)
+    español   0.517 (11/19 sobre 0,5; p nula = 0.236)
+    italiano  0.540 (14/18 sobre 0,5; p nula = 0.019)
+  frase, solo delta
+    japonés   0.495 (8/19 sobre 0,5; p nula = 0.694)
+    español   0.554 (15/19 sobre 0,5; p nula = 0.005)
+    italiano  0.584 (16/18 sobre 0,5; p nula = 0.005)
+  RSA (rho medio de Spearman con cada modelo; p nula)
+    acústica (dirección)     -0.035 (p = 0.773)
+    lengua                   -0.044 (p = 0.810)
+    habla de tipo conocido   +0.303 (p = 0.005)
+    significado              +0.272 (p = 0.009)
+    acceso graduado          +0.349 (p = 0.005)
+  Herramienta clásica, delta en toda la frase (normal − invertida)
+    japonés   +0.21 dB (d = +0.59; p Holm = 0.086; p nula = 0.069)
+    español   +0.29 dB (d = +0.68; p Holm = 0.018; p nula = 0.023)
+    italiano  +0.41 dB (d = +0.85; p Holm = 0.008; p nula = 0.005)
+  Contraste entre lenguas de esa diferencia (delta)
+    italiano − japonés   +0.24 dB (d = +0.43; p signos = 0.087; p nula = 0.116)
+    español − japonés    +0.08 dB (d = +0.13; p signos = 0.588; p nula = 0.606)
+    italiano − español   +0.12 dB (d = +0.23; p signos = 0.349; p nula = 0.449)
+
+Versión ajustada
+  frase, cuatro bandas
+    japonés   0.461 (6/19 sobre 0,5; p nula = 0.986)
+    español   0.561 (14/19 sobre 0,5; p nula = 0.009)
+    italiano  0.548 (15/18 sobre 0,5; p nula = 0.023)
+  ventana de control
+    japonés   0.488 (8/19 sobre 0,5; p nula = 0.648)
+    español   0.536 (15/19 sobre 0,5; p nula = 0.060)
+    italiano  0.554 (15/18 sobre 0,5; p nula = 0.009)
+  frase, solo delta
+    japonés   0.490 (8/19 sobre 0,5; p nula = 0.750)
+    español   0.569 (16/19 sobre 0,5; p nula = 0.005)
+    italiano  0.582 (16/18 sobre 0,5; p nula = 0.005)
+  RSA (rho medio de Spearman con cada modelo; p nula)
+    acústica (dirección)     -0.024 (p = 0.644)
+    lengua                   -0.043 (p = 0.806)
+    habla de tipo conocido   +0.314 (p = 0.005)
+    significado              +0.280 (p = 0.009)
+    acceso graduado          +0.361 (p = 0.005)
+  Herramienta clásica, delta en toda la frase (normal − invertida)
+    japonés   +0.13 dB (d = +0.44; p Holm = 0.297; p nula = 0.190)
+    español   +0.43 dB (d = +0.90; p Holm = 0.003; p nula = 0.005)
+    italiano  +0.29 dB (d = +0.63; p Holm = 0.072; p nula = 0.009)
+  Contraste entre lenguas de esa diferencia (delta)
+    italiano − japonés   +0.18 dB (d = +0.33; p signos = 0.184; p nula = 0.199)
+    español − japonés    +0.30 dB (d = +0.50; p signos = 0.038; p nula = 0.046)
+    italiano − español   -0.13 dB (d = -0.26; p signos = 0.288; p nula = 0.426)
+
+Robustez (AUC por lengua: japonés, español, italiano; p nula entre paréntesis cuando existe)
+  discriminante lineal, planificada                    0.462 (0.991)  0.561 (0.023)  0.548 (0.023)
+  discriminante lineal, solo delta, planificada        0.495 (0.694)  0.554 (0.005)  0.584 (0.005)
+  bosque aleatorio, frase, planificada                 0.518  0.562  0.590
+  bosque aleatorio, control, planificada               0.507  0.478  0.516
+  discriminante lineal, ajustada                       0.461 (0.986)  0.561 (0.009)  0.548 (0.023)
+  discriminante lineal, solo delta, ajustada           0.490 (0.750)  0.569 (0.005)  0.582 (0.005)
+  bosque aleatorio, frase, ajustada                    0.467  0.582  0.571
+  bosque aleatorio, control, ajustada                  0.506  0.515  0.506
+  tramos de 1 s, planificada                           0.511 (0.454)  0.535 (0.116)  0.543 (0.065)
+  tramos de 1 s, solo 1–3 Hz, planificada              0.494 (0.713)  0.501 (0.523)  0.541 (0.051)
+  tramos de 1 s, ajustada                              0.506 (0.486)  0.540 (0.069)  0.537 (0.074)
+  tramos de 1 s, solo 1–3 Hz, ajustada                 0.490 (0.755)  0.519 (0.227)  0.527 (0.148)
+  voltaje por región, pasos de 0,1 s                   0.487 (0.838)  0.590 (0.005)  0.579 (0.009)
+  voltaje por región, ventana de control               0.482 (0.847)  0.506 (0.421)  0.458 (0.968)
+
+Red convolucional EEGNet (un participante fuera; sin nula del orden: media ± error estándar y participantes sobre 0,5)
+  frase    japonés 0.549 ± 0.019 (13/19)  español 0.528 ± 0.013 (13/19)  italiano 0.563 ± 0.021 (15/18)
+  control  japonés 0.514 ± 0.018 (11/19)  español 0.496 ± 0.018 (8/19)  italiano 0.474 ± 0.016 (7/18)
+  transferencia entre lenguas durante la frase: de 0.493 a 0.530
+
+Prueba t entre participantes con etiquetas desplazadas: 14 % de falsos positivos (10 % sobre el azar, 4 % bajo el azar).

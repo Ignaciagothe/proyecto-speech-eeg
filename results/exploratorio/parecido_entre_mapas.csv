@@ -1,0 +1,10 @@
+a,b,r
+italiano normal-invertida 1-2 s,respuesta al inicio 180-260 ms,0.6078218372494525
+componente 1,respuesta al inicio 180-260 ms,0.9215999064614491
+componente 1,italiano normal-invertida 1-2 s,0.32821567581396804
+componente 2,respuesta al inicio 180-260 ms,0.7543499963080175
+componente 2,italiano normal-invertida 1-2 s,0.8651800435568021
+componente 3,respuesta al inicio 180-260 ms,0.2510904842570575
+componente 3,italiano normal-invertida 1-2 s,0.5965156602497805
+por participante: dif. italiana 1-2 s vs. mapa auditivo de los demás,"t(17)=2.37, p=0.030",0.3090076759920681
+referencia: mapa auditivo de cada participante vs. el de los demás,,0.8722711803408011

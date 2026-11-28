@@ -1,0 +1,68 @@
+# ---------------------------------------------------------------------------------------------------------
+# Datos del curso IIC3800: participantes humanos, uso restringido al curso. Nunca entran al repositorio.
+# ---------------------------------------------------------------------------------------------------------
+data/*
+!data/README.md
+!data/SHA256SUMS.txt
+*.set
+*.fdt
+*.wav
+*.aiff
+*.zip
+
+# Todo lo que se calcula por ensayo o por participante a partir de esos datos (se regenera con reproducir.sh)
+derived/
+*.npz
+*.npy
+
+# ---------------------------------------------------------------------------------------------------------
+# Resultados: solo se versionan las tablas de estadísticos agregados (lista blanca). Lo demás se regenera.
+# ---------------------------------------------------------------------------------------------------------
+results/**
+!results/**/
+!results/validacion_previa.json
+!results/principal/info_de_la_corrida.json
+!results/principal/modelo_mixto_isc.csv
+!results/principal/modelo_mixto_envolvente.csv
+!results/principal/modelo_mixto_variantes.csv
+!results/principal/pruebas_por_frase.csv
+!results/principal/pruebas_por_participante.csv
+!results/exploratorio/modelo_mixto_ventanas.csv
+!results/exploratorio/pruebas_por_participante.csv
+!results/exploratorio/envolvente_en_la_ventana.csv
+!results/exploratorio/isc_en_el_tiempo.csv
+!results/exploratorio/isc_en_el_tiempo_clusters.csv
+!results/exploratorio/mapas_electrodos_distintos.csv
+!results/exploratorio/mapas_clusters.csv
+!results/exploratorio/isc_por_componente.csv
+!results/exploratorio/parecido_entre_mapas.csv
+!results/exploratorio/tiempos_de_reaccion.csv
+
+# Figuras regeneradas por scripts y cuadernos. Las que usa el informe están en informe/figuras/.
+figures/
+
+# ---------------------------------------------------------------------------------------------------------
+# Informe: productos de compilación de LaTeX y ensayos en seco
+# ---------------------------------------------------------------------------------------------------------
+*.aux
+*.bbl
+*.bcf
+*.blg
+*.fdb_latexmk
+*.fls
+*.log
+*.out
+*.run.xml
+*.synctex.gz
+*.toc
+*-blx.bib
+
+# ---------------------------------------------------------------------------------------------------------
+# Python, Jupyter y estado local
+# ---------------------------------------------------------------------------------------------------------
+.venv/
+__pycache__/
+*.pyc
+.ipynb_checkpoints/
+.DS_Store
+.claude/
