@@ -1,24 +1,23 @@
-## Sincronía entre oyentes ante habla normal e invertida
+## Sincronía entre sujetos ante estimulos de audio distintos 
 
 Código y resultados del proyecto final del curso IIC3800.
 27 de noviembre de 2026. El informe está en [`informe/`](informe/mgothe_informe_eeg_speech.pdf).
 
-Diecinueve adultos nativos de italiano escucharon frases en italiano, español y japonés, cada una en versión
+19 adultos nativos de italiano escucharon frases en italiano, español y japonés, cada una en versión
 normal e invertida, mientras se registraba su EEG. Medimos cuánto se parecen las respuestas de distintos
 oyentes a una misma frase (sincronía entre oyentes, ISC). La frase normal sincroniza a los oyentes casi el
-doble que la invertida, pero solo en italiano, y un modelo del sonido no lo explica.
+doble que la invertida, pero solo en italiano.
 
 ### contenido 
 
 ```
-informe/        el PDF entregado, su fuente en LaTeX y las diez figuras
-scripts/        el análisis, en nueve pasos numerados
-notebooks/      tres cuadernos de revisión de los datos y el cuaderno del avance
+informe/        pdf informe final y su .tex, con los plots 
+scripts/        .py análisis todos los pasos
+notebooks/      .ipynb de analisis de datos y avance final
 eeg_habla/      funciones que comparten scripts y cuadernos
 results/        tablas de resultados
-tests/          una prueba del modelo mixto con datos simulados
-data/           vacía; explica cómo conseguir los datos
-reproducir.sh   corre todo en orden
+data/           empty
+reproducir.sh   ejecuta pipeline
 ```
 
 Los datos no están en el repositorio. Son registros de personas y se entregaron solo para el curso, así que
