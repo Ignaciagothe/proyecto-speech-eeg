@@ -40,12 +40,5 @@ Después hay que poner el EEG en `data/eeg_original/` y los audios en `data/audi
 PYTHON=.venv/bin/python ./reproducir.sh
 ```
 
-tiempo en correr: aprox  20 minutos.
-
-
-
-`results/principal/` tiene el análisis planificado: `modelo_mixto_isc.csv` son las medias y contrastes de la
-tabla 1, `modelo_mixto_variantes.csv` las diez variantes y `modelo_mixto_envolvente.csv` la reconstrucción de
-la envolvente. `results/exploratorio/` tiene lo que se agregó después: ventana simétrica, curso temporal,
-mapas, componentes y tiempos de reacción. Las cifras del texto del informe se copiaron a mano de estas tablas.
+tiempo: 20 min aprox.
 
