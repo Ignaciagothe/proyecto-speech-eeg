@@ -18,7 +18,6 @@ scripts/        el análisis, en nueve pasos numerados
 notebooks/      tres cuadernos de revisión de los datos y el cuaderno del avance
 eeg_habla/      funciones que comparten scripts y cuadernos
 results/        tablas de resultados
-docs/           el plan de análisis
 tests/          una prueba del modelo mixto con datos simulados
 data/           vacía; explica cómo conseguir los datos
 reproducir.sh   corre todo en orden
@@ -100,9 +99,6 @@ compila con el mismo texto del PDF entregado.
 `results/principal/info_de_la_corrida.json` guarda el commit con que se corrió el paso 04.
 
 ## Notas
-
-El plan de análisis, escrito antes de comparar condiciones, está en [`docs/plan_de_analisis.md`](docs/plan_de_analisis.md).
-Ahí se explica qué parte del informe estaba planificada y qué parte es exploratoria.
 
 Quedaron fuera del repositorio algunos análisis que no entraron al informe: una réplica con datos públicos y
 uno de la banda alfa.

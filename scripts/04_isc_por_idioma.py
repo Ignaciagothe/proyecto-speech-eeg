@@ -4,7 +4,7 @@
     python scripts/04_isc_por_idioma.py --blind     # ensayo en seco con las medidas barajadas -> results/ensayo_en_seco/
 
 Modelo lineal mixto sobre los ensayos (eeg_habla/modelo_mixto.py) y pruebas por participante, según
-docs/plan_de_analisis.md. Escribe en results/principal/: modelo_mixto_isc.csv (medias por condición y
+el plan de análisis. Escribe en results/principal/: modelo_mixto_isc.csv (medias por condición y
 contrastes de la ISC y la ISC residual, Tabla 1 y Figura 6), modelo_mixto_variantes.csv (las variantes del
 análisis), modelo_mixto_envolvente.csv (reconstrucción de la envolvente), pruebas_por_participante.csv,
 pruebas_por_frase.csv, medias_por_participante.csv, tabla_de_frases.csv e info_de_la_corrida.json (commit de

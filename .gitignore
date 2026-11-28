@@ -41,6 +41,7 @@ results/**
 # Figuras regeneradas por scripts y cuadernos. Las que usa el informe están en informe/figuras/.
 figures/
 
+
 # ---------------------------------------------------------------------------------------------------------
 # Informe: productos de compilación de LaTeX y ensayos en seco
 # ---------------------------------------------------------------------------------------------------------
@@ -57,8 +58,8 @@ figures/
 *.toc
 *-blx.bib
 
-# Fuente LaTeX del plan de análisis: solo se versiona el PDF
-docs/plan_de_analisis.tex
+# Carpeta docs/ (plan de análisis): queda fuera del repositorio
+docs/
 
 # ---------------------------------------------------------------------------------------------------------
 # Python, Jupyter y estado local
