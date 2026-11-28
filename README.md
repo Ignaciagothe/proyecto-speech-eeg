@@ -106,7 +106,3 @@ Ahí se explica qué parte del informe estaba planificada y qué parte es explor
 
 Quedaron fuera del repositorio algunos análisis que no entraron al informe: una réplica con datos públicos y
 uno de la banda alfa.
-
-Como dice el anexo del informe, se usó un asistente de inteligencia artificial (Claude, de Anthropic) como
-apoyo en la programación, las figuras y la redacción. La autora revisó los resultados y el texto y es
-responsable de su contenido.
