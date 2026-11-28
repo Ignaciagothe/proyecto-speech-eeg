@@ -16,13 +16,10 @@ scripts/        .py análisis todos los pasos
 notebooks/      .ipynb de analisis de datos y avance final
 eeg_habla/      funciones que comparten scripts y cuadernos
 results/        tablas de resultados
-data/           empty
+data/           empty. no se suben al repositorio 
 reproducir.sh   ejecuta pipeline
 ```
 
-Los datos no están en el repositorio. Son registros de personas y se entregaron solo para el curso, así que
-tampoco se incluye nada calculado por ensayo o por participante: `results/` trae únicamente tablas de
-estadísticos. Lo demás se genera al correr el código, en `derived/` y `figures/`.
 
 ### ejecución
 
